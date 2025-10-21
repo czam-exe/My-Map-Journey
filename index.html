@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Personal Map Journey</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 20px 0;
+      color: #2c3e50;
+    }
+
+    #map {
+      height: 90vh;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <h1>My Personal Map Journey</h1>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([14.4192, 121.4274], 14);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const locations = [
+  {
+    coords: [14.415895870856746, 121.44250456852988],
+    name: "Home",
+    note: "Where I grew up, built my first PC, discovered my first passion, learned everything from the start."
+  },
+  {
+    coords: [14.411428788112358, 121.44068094948571],
+    name: "Wawa",
+    note: "Where I walk my dog and have some fresh air too."
+  },
+  {
+    coords: [14.425301735010043, 121.44483769666823],
+    name: "Scafe",
+    note: "As a non-coffee lover, I only order chocolate drinks and I really love how they make it"
+  },
+  {
+    coords: [14.42118704185098, 121.44597967356735],
+    name: "Dimsum Panda",
+    note: "My to go food wherever I dont have emergency money"
+  },
+  {
+    coords: [14.408520951691786, 121.45254751785144],
+    name: "Ilog Putol",
+    note: "Hangout when I need a good air and a food."
+    
+  }
+];
+
+
+    locations.forEach(loc => {
+      L.marker(loc.coords)
+        .addTo(map)
+        .bindPopup(`<strong>${loc.name}</strong><br>${loc.note}`);
+    });
+  </script>
+</body>
+</html>
